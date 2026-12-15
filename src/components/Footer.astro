@@ -1,0 +1,64 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { TEL, PHONE_TEXT, VIBER, TELEGRAM, EMAIL, SOCIALS, SOON } from "../lib/contacts";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr__top">
+      <a class="ftr__logo" href="#top" aria-label="Ready House — на початок сторінки"><img src={`${B}img/logo-dark.webp`} width="258" height="112" alt="Ready House — готові будинки" loading="lazy" /></a>
+      <div class="ftr__col">
+        <p class="ftr__h">Контакти</p>
+        <a href={TEL}>Тел.: {PHONE_TEXT}</a>
+        <a href={VIBER}>Viber</a>
+        <a href={TELEGRAM}>Telegram</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__h">На сторінці</p>
+        <a href="#catalog">Нові в каталозі</a>
+        <a href="#hodosivka">Ходосівка</a>
+        <a href="#locations">Локації</a>
+        <a href="#budget">Ціни</a>
+        <a href="#video">Відеоогляди</a>
+        <a href="#viewing">Запис на перегляд</a>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__h">Розділи</p>
+        <FutureLink note={SOON}>Каталог</FutureLink>
+        <FutureLink note={SOON}>Локації</FutureLink>
+        <FutureLink note={SOON}>Обрані</FutureLink>
+        <FutureLink note={SOON}>Контакти</FutureLink>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__h">Соцмережі</p>
+        {SOCIALS.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.name}</a>)}
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <p>© 2026 Ready House</p>
+      <p>Реквізити компанії додамо після погодження.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--c-ink); color: var(--c-on-dark); padding-block: var(--s-6) var(--s-4); }
+  .ftr :global(:focus-visible) { outline-color: var(--c-brick-lt); }
+  .ftr__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gap); }
+  .ftr__logo { grid-column: 1 / -1; display: inline-block; justify-self: start; padding-bottom: var(--s-1); border-bottom: 2px solid var(--c-gold); }
+  .ftr__logo img { height: 52px; width: auto; }
+  .ftr__col { display: grid; align-content: start; gap: .25rem; min-width: 0; }
+  .ftr__h { font: 400 var(--t-xs)/1.3 var(--font-body); color: var(--c-on-dark-muted); margin-bottom: .5rem; }
+  .ftr__col a, .ftr__col :global(.future-link) { min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; color: var(--c-on-dark); overflow-wrap: anywhere; justify-self: start; }
+  .ftr__col a:hover { color: var(--c-brick-lt); }
+  .ftr__col :global(.future-link) { color: var(--c-on-dark-muted); }
+  .ftr__col :global(.future-link__note) { background: var(--c-bg); color: var(--c-ink); }
+  .ftr__bot { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--c-on-dark-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem var(--s-3); color: var(--c-on-dark-muted); font-size: var(--t-xs); }
+  @media (min-width: 1024px) {
+    .ftr__top { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
+    .ftr__logo { grid-column: auto; align-self: start; }
+  }
+  @media (max-width: 899px) { .ftr { padding-bottom: calc(var(--s-4) + 72px); } }
+  @media (max-width: 419px) { .ftr__top { grid-template-columns: minmax(0, 1fr); } .ftr__col a { white-space: nowrap; } }
+</style>

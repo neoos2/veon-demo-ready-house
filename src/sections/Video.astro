@@ -1,0 +1,51 @@
+---
+import Section from "../components/Section.astro";
+import Pic from "../components/Pic.astro";
+import Icon from "../components/Icon.astro";
+import { YOUTUBE, SOCIALS } from "../lib/contacts";
+const tg = SOCIALS[3];
+const ig = SOCIALS[0];
+const fb = SOCIALS[1];
+---
+<Section id="video" rec="R-003,S-R002,W-R004" class="section vid">
+  <div class="container vid__grid">
+    <figure class="vid__media" data-reveal>
+      <a class="vid__frame" href={YOUTUBE} rel="noopener" target="_blank" aria-label="Відеоогляди Ready House на YouTube (відкриється в новій вкладці)">
+        <Pic name="video" widths={[560, 800]} ratio={9 / 16} sizes="(min-width: 1024px) 56vw, 100vw" alt="Сучасний будинок із басейном у Плютах — з каталогу Ready House" />
+        <span class="vid__tag"><Icon name="youtube" size={22} />Відеоогляди на каналі</span>
+      </a>
+      <figcaption><span>Плюти, № 299</span><span>302 м²</span><span>11 соток</span></figcaption>
+    </figure>
+    <div class="vid__text" data-reveal>
+      <h2 class="h2">Щотижня — новий огляд будинку на YouTube</h2>
+      <p class="vid__p">Знімаємо будинки зсередини і з дрона: планування, ділянка, вулиця, ліс поруч. Подивіться до поїздки — на перегляд приїдете вже з питаннями по суті.</p>
+      <ul class="vid__list">
+        <li>Новий огляд щотижня</li>
+        <li>Нові будинки також в <a href={ig.url} rel="noopener" target="_blank">Instagram</a>, <a href={fb.url} rel="noopener" target="_blank">Facebook</a> і <a href={tg.url} rel="noopener" target="_blank">Telegram-каналі</a></li>
+      </ul>
+      <a class="btn btn--ink vid__btn" href={YOUTUBE} rel="noopener" target="_blank">Канал на YouTube <Icon name="arrow" size={18} /></a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .vid__grid { display: grid; gap: var(--s-4); }
+  .vid__media { margin: 0; }
+  .vid__frame { position: relative; display: block; overflow: hidden; border-radius: var(--radius); }
+  .vid__frame :global(img) { width: 100%; height: auto; transition: transform 600ms var(--ease-out); }
+  .vid__frame:hover :global(img) { transform: scale(1.03); }
+  .vid__tag { position: absolute; left: var(--s-2); bottom: var(--s-2); display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .9rem; background: var(--c-ink); color: var(--c-bg); border-radius: var(--radius); font: 600 var(--t-s)/1 var(--font-body); }
+  .vid__media figcaption { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: var(--s-1); font-size: var(--t-xs); color: var(--c-muted); }
+  .vid__p { margin-top: var(--s-3); font-size: var(--t-md); line-height: 1.5; color: var(--c-muted); max-width: 42ch; }
+  .vid__list { margin-top: var(--s-3); list-style: none; display: grid; gap: .5rem; }
+  .vid__list li { padding-left: 1.25rem; position: relative; }
+  .vid__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: .5rem; height: 1px; background: var(--c-ink); }
+  .vid__list a { font-weight: 600; text-underline-offset: 3px; }
+  .vid__list a:hover { color: var(--c-brick); }
+  .vid__btn { margin-top: var(--s-4); white-space: normal; text-align: left; }
+  @media (min-width: 1024px) {
+    .vid__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+    .vid__media { grid-column: 1 / span 7; }
+    .vid__text { grid-column: 9 / span 4; }
+  }
+</style>

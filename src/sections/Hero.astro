@@ -1,0 +1,137 @@
+---
+import Section from "../components/Section.astro";
+import Pic from "../components/Pic.astro";
+import Num from "../components/Num.astro";
+import Icon from "../components/Icon.astro";
+import { total, locations, priceMin, priceMax, plural, HOUSES, short, digits } from "../lib/catalog";
+import { VIBER, TELEGRAM } from "../lib/contacts";
+
+const budgets = [300000, 400000, 500000, 700000, 1000000, 1500000];
+const areasFrom = [150, 200, 250, 300];
+const alt = "Готовий будинок із басейном серед сосен — фото Ready House";
+---
+<Section id="hero" rec="R-001,W-R001" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 class="hero__h1">Готові будинки під Києвом, у які заїжджають уже цього сезону</h1>
+      <p class="hero__sub">
+        {total} {plural(total, ["об'єкт", "об'єкти", "об'єктів"])} на продаж у {locations.length} локаціях — від <Num v={digits(priceMin)} say={`${short(priceMin)}`} /> до <Num v={digits(priceMax)} say={`${short(priceMax)}`} />&nbsp;$, з показом наживо й супроводом угоди до ключів.
+      </p>
+
+      <div class="hero__strip">
+        <Pic name="hero-h" widths={[640, 960]} ratio={9 / 16} sizes="(min-width: 1024px) 1px, 100vw" alt={alt} eager />
+      </div>
+
+      <form class="pick" id="pick" aria-labelledby="pick-title" action="#catalog" data-rec="R-001,W-R001">
+        <p class="visually-hidden" id="pick-title">Підбір будинку</p>
+        <p class="pick__line">
+          <span class="pick__word">Шукаю будинок</span>
+          <label class="pill">
+            <span class="pill__pre">у</span>
+            <span class="visually-hidden">Локація</span>
+            <select name="loc" data-f="loc">
+              <option value="">будь-якій локації</option>
+              {locations.map((l) => <option value={l.name}>{l.in} ({l.count})</option>)}
+            </select>
+            <Icon name="down" size={18} class="pill__ico" />
+          </label>
+          <label class="pill">
+            <span class="pill__pre">до</span>
+            <span class="visually-hidden">Бюджет</span>
+            <select name="max" data-f="max">
+              <option value="0">будь-якого бюджету</option>
+              {budgets.map((b) => <option value={b}>{short(b)} $</option>)}
+            </select>
+            <Icon name="down" size={18} class="pill__ico" />
+          </label>
+          <label class="pill">
+            <span class="pill__pre">від</span>
+            <span class="visually-hidden">Площа</span>
+            <select name="area" data-f="area">
+              <option value="0">будь-якої площі</option>
+              {areasFrom.map((a) => <option value={a}>{a} м²</option>)}
+            </select>
+            <Icon name="down" size={18} class="pill__ico" />
+          </label>
+        </p>
+        <a class="btn btn--ink pick__go" href="#catalog" data-show>
+          <span>Показати</span>
+          <span class="count" data-count><span class="num count__v" data-v={String(total)} aria-hidden="true"></span></span>
+          <span data-count-word>{plural(total, HOUSES)}</span>
+          <span class="visually-hidden" data-count-say>({total})</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </form>
+
+      <div class="hero__cta" data-rec="R-004,GA-R005,MA-R005,W-R005">
+        <a class="btn btn--brick" href="#viewing"><Icon name="calendar" size={20} />Записатися на перегляд</a>
+        <p class="hero__alt"><span>або напишіть:</span> <a href={VIBER}>Viber</a> <a href={TELEGRAM}>Telegram</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="hero__media">
+    <Pic name="hero-v" widths={[480, 720]} ratio={4 / 3} sizes="(min-width: 1024px) 42vw, 1px" alt={alt} eager />
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { position: relative; padding-block: var(--s-3) var(--s-6); }
+  .hero__grid { display: grid; gap: var(--s-4); }
+  .hero__h1 { font: 700 var(--t-h1)/1.02 var(--font-display); letter-spacing: -.02em; max-width: 14ch; text-wrap: balance; }
+  .hero__sub { margin-top: var(--s-3); font: 400 var(--t-s)/1.55 var(--font-body); color: var(--c-muted); max-width: 52ch; }
+
+  /* phone/tablet: wide strip of the main house between the sentence and the selectors */
+  .hero__strip { margin-top: var(--s-3); height: 152px; overflow: hidden; border-radius: var(--radius); background: var(--c-tint); }
+  .hero__strip :global(picture), .hero__strip :global(img) { width: 100%; height: 100%; }
+  .hero__strip :global(img) { object-fit: cover; object-position: 50% 62%; animation: hero-open 500ms var(--ease-out) both; }
+
+  /* search sentence */
+  .pick { margin-top: var(--s-3); }
+  .pick__line { display: grid; gap: var(--s-1); }
+  .pick__word { display: none; }
+  .pill { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 52px; padding: 0 2.75rem 0 1rem; background: var(--c-surface); border: 1px solid var(--c-muted); border-radius: var(--radius); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out); }
+  .pill:hover { border-color: var(--c-ink); }
+  .pill:focus-within { outline: 2px solid var(--c-brick); outline-offset: 2px; }
+  .pill__pre { color: var(--c-muted); font: 400 var(--t-s)/1 var(--font-body); flex: none; }
+  .pill select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; width: 100%; min-height: 50px; font: 600 var(--t-md)/1.2 var(--font-display); color: var(--c-ink); cursor: pointer; outline: none; text-overflow: ellipsis; }
+  .pill.is-set select { color: var(--c-brick); }
+  .pill :global(.pill__ico) { position: absolute; right: 1rem; pointer-events: none; color: var(--c-muted); }
+  .pick__go { margin-top: var(--s-2); width: 100%; gap: .4rem; }
+  .count { position: relative; display: inline-grid; overflow: hidden; height: 1.2em; min-width: 1.4em; text-align: center; }
+  .count > :global(*) { grid-area: 1 / 1; }
+
+  .hero__cta { display: none; }
+  .hero__alt { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; color: var(--c-muted); }
+  .hero__alt a { color: var(--c-ink); font-weight: 600; text-underline-offset: 3px; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .hero__alt a:hover { color: var(--c-brick); }
+
+  .hero__media { display: none; }
+
+  @keyframes hero-open { from { clip-path: inset(100% 0 0 0); transform: scale(1.04); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+  @media (min-width: 560px) {
+    .hero__strip { height: 240px; }
+    .pick__go { width: auto; }
+    .hero__cta { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  }
+  @media (min-width: 1024px) {
+    /* the photo bleeds up under the transparent header and out to the right edge */
+    :global(.hero) { --hero-w: min(42vw, 640px); padding-block: var(--s-4) var(--s-3); min-height: calc(var(--hero-w) * 4 / 3 - var(--header-h)); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    .hero__text { grid-column: 1 / span 7; max-width: calc(100vw - var(--hero-w) - 2 * var(--space) - var(--s-4)); }
+    .hero__strip { display: none; }
+    .hero__media { display: block; position: absolute; top: calc(-1 * var(--header-h)); right: 0; width: var(--hero-w); aspect-ratio: 3 / 4; overflow: hidden; z-index: 0; }
+    .hero__media :global(picture), .hero__media :global(img) { width: 100%; height: 100%; }
+    .hero__media :global(img) { object-fit: cover; animation: hero-open 800ms var(--ease-out) both; }
+    .hero__h1 { font-size: clamp(2.5rem, .9rem + 3.7vw, 4.25rem); max-width: 15ch; }
+    .pick { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--c-line); }
+    .pick__line { display: block; font: 400 var(--t-l)/1.9 var(--font-display); }
+    .pick__word { display: inline; font-weight: 400; }
+    .pill { display: inline-flex; vertical-align: baseline; min-height: 0; padding: 0 1.6rem 0 0; margin-right: .5rem; background: none; border: 0; border-bottom: 2px solid var(--c-ink); border-radius: 0; }
+    .pill__pre { font: 400 var(--t-l)/1 var(--font-display); color: var(--c-ink); }
+    .pill select { width: auto; min-height: 0; padding: 0; font: 600 var(--t-l)/1.3 var(--font-display); field-sizing: content; max-width: 20ch; }
+    .pill :global(.pill__ico) { right: 0; }
+    .pill:hover { border-color: var(--c-brick); }
+    .pick__go { margin-top: var(--s-3); }
+  }
+</style>

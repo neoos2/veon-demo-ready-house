@@ -1,0 +1,91 @@
+---
+import Section from "../components/Section.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { locations, total, plural } from "../lib/catalog";
+import { SOON } from "../lib/contacts";
+const tone = (i: number) => (i === 0 ? 1 : i < 3 ? 2 : i < 6 ? 3 : 4);
+const first = locations[1]?.name ?? "";
+const TOP = 5;
+const rest = locations.slice(TOP);
+const restCount = rest.reduce((n, l) => n + l.count, 0);
+const last = locations.find((l) => l.name === "Гореничі") ? "Гореничів" : locations[locations.length - 1].name;
+---
+<Section id="locations" rec="R-002,W-R003" class="section loc">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="h2">{locations.length} {plural(locations.length, ["локація", "локації", "локацій"])} — від {first === "Плюти" ? "Плютів" : first} до {last}</h2>
+      <p class="lede">Ширина кожного відрізка — частка будинків у каталозі. Натисніть локацію, щоб побачити її будинки в реєстрі.</p>
+    </div>
+
+    <div class="strip" data-reveal aria-hidden="true">
+      {locations.map((l, i) => (
+        <span class={`seg seg--${tone(i)}`} style={`--w:${l.share}; --i:${i}`} title={`${l.name}: ${l.count}`}>
+          {l.share > 0.065 && <span class="seg__l">{l.name}</span>}
+        </span>
+      ))}
+    </div>
+
+    <ul class="loc__list" data-reveal>
+      {locations.map((l, i) => (
+        <>{i === TOP && <li class="loc__more" aria-hidden="true">Ще {rest.length} {plural(rest.length, ["локація", "локації", "локацій"])}, {restCount} {plural(restCount, ["об'єкт", "об'єкти", "об'єктів"])}</li>}
+        <li class:list={["loc__i", i >= TOP && "loc__i--rest"]} style={`--w:${l.share / locations[0].share}; --i:${i}`}>
+          <a class="loc__a" href="#catalog" data-set-loc={l.name}>
+            <span class={`loc__dot seg--${tone(i)}`} aria-hidden="true"></span>
+            <span class="loc__n">{l.name}</span>
+            <span class="loc__c">{l.count}</span>
+            <span class="loc__bar" aria-hidden="true"><i class={`seg--${tone(i)}`}></i></span>
+          </a>
+        </li></>
+      ))}
+    </ul>
+    <p class="loc__foot">
+      <span>Разом {total} {plural(total, ["об'єкт", "об'єкти", "об'єктів"])} на продаж.</span>
+      <FutureLink note={SOON} class="link-arrow">Усі локації <Icon name="arrow" size={18} /></FutureLink>
+    </p>
+  </div>
+</Section>
+
+<style>
+  .h2 { overflow-wrap: break-word; min-width: 0; }
+  :global(.loc) { background: var(--c-surface); }
+  .strip { display: none; }
+  .seg--1 { background: var(--c-seg-1); color: var(--c-bg); }
+  .seg--2 { background: var(--c-seg-2); color: var(--c-bg); }
+  .seg--3 { background: var(--c-seg-3); color: var(--c-ink); }
+  .seg--4 { background: var(--c-seg-4); color: var(--c-ink); }
+
+  .loc__list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); border-top: 1px solid var(--c-ink); }
+  .loc__i { grid-column: 1 / -1; }
+  .loc__i--rest { grid-column: auto; }
+  .loc__i--rest .loc__a { grid-template-areas: "d n c"; min-height: 44px; padding: .5rem 0; }
+  .loc__i--rest .loc__bar { display: none; }
+  .loc__i--rest .loc__n { font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .loc__i--rest .loc__c { font-size: var(--t-s); }
+  .loc__more { grid-column: 1 / -1; padding: var(--s-3) 0 .25rem; color: var(--c-muted); font-size: var(--t-xs); border-bottom: 1px solid var(--c-line); }
+  .loc__a { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; grid-template-areas: "d n c" "b b b"; align-items: center; column-gap: .75rem; row-gap: .5rem; min-height: var(--tap); padding: .75rem 0; border-bottom: 1px solid var(--c-line); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+  .loc__a:hover { color: var(--c-brick); }
+  .loc__dot { grid-area: d; width: 12px; height: 12px; border-radius: 2px; }
+  .loc__n { grid-area: n; font: 500 var(--t-s)/1.3 var(--font-body); }
+  .loc__c { grid-area: c; font: 600 var(--t-md)/1 var(--font-display); }
+  .loc__bar { grid-area: b; display: block; height: 6px; }
+  .loc__bar i { display: block; height: 100%; width: 100%; border-radius: var(--radius-pill); transform-origin: 0 50%; transform: scaleX(var(--w)); transition: transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 30ms); }
+  :global(.js) .loc__list:not(:global(.is-visible)) .loc__bar i { transform: scaleX(0); }
+  .loc__foot { margin-top: var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); color: var(--c-muted); }
+
+  @media (min-width: 900px) {
+    .strip { display: flex; height: 112px; gap: 2px; border-radius: var(--radius); overflow: hidden; margin-bottom: var(--s-4); }
+    .strip > .seg { position: relative; flex: var(--w) 1 0; min-width: 6px; display: flex; align-items: flex-end; padding: 0; transform-origin: 0 50%; transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out); transition-delay: calc(var(--i) * 30ms); }
+    .seg__l { margin: .75rem; font: 600 var(--t-s)/1.1 var(--font-display); white-space: nowrap; }
+        :global(.js) .strip:not(:global(.is-visible)) > .seg { transform: scaleX(0); opacity: 1; }
+    .loc__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); border-top: 0; }
+    .loc__i, .loc__i--rest { grid-column: auto; }
+    .loc__more { display: none; }
+    .loc__i--rest .loc__a { min-height: var(--tap); padding: .75rem 0; }
+    .loc__i--rest .loc__n { font-size: var(--t-s); }
+    .loc__i--rest .loc__c { font-size: var(--t-md); }
+    .loc__a { grid-template-areas: "d n c"; }
+    .loc__bar { display: none; }
+  }
+  @media (min-width: 1200px) { .loc__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

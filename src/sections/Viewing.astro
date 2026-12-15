@@ -1,0 +1,120 @@
+---
+import Section from "../components/Section.astro";
+import Icon from "../components/Icon.astro";
+import { locations, bands } from "../lib/catalog";
+import { TEL, PHONE_TEXT, VIBER, TELEGRAM } from "../lib/contacts";
+---
+<Section id="viewing" rec="R-004,GA-R005,MA-R005,W-R005" class="section view">
+  <div class="container view__grid">
+    <div class="view__intro" data-reveal>
+      <h2 class="h2">Запишіться на перегляд — підберемо будинки під ваш запит</h2>
+      <ol class="steps">
+        <li><span class="steps__n" aria-hidden="true">01</span><span>Уточнимо локацію, бюджет і площу.</span></li>
+        <li><span class="steps__n" aria-hidden="true">02</span><span>Покажемо будинки наживо в зручний для вас день.</span></li>
+        <li><span class="steps__n" aria-hidden="true">03</span><span>Супроводимо угоду до отримання ключів.</span></li>
+      </ol>
+      <div class="view__direct">
+        <p class="view__lbl">Записатися одразу</p>
+        <a class="view__tel" href={TEL}><span class="view__tl">Тел.:</span> {PHONE_TEXT}</a>
+        <p class="view__msg"><a href={VIBER}><Icon name="viber" size={20} />Viber</a><a href={TELEGRAM}><Icon name="telegram" size={20} />Telegram</a></p>
+      </div>
+    </div>
+
+    <form class="form" aria-labelledby="form-title" data-reveal novalidate data-rec="R-004,GA-R005,MA-R005,W-R005">
+      <h3 class="form__t" id="form-title">Заявка на перегляд</h3>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Ім'я</label>
+          <input id="f-name" name="name" type="text" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" />
+        </div>
+      </div>
+      <fieldset class="seg-f">
+        <legend>Як зручніше відповісти</legend>
+        <div class="seg-f__opts">
+          {["Телефоном", "Viber", "Telegram"].map((v, i) => (
+            <label><input type="radio" name="reply" value={v} checked={i === 0} /><span>{v}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-budget">Бюджет</label>
+          <select id="f-budget" name="budget" data-form-band>
+            <option value="">Ще не вирішили</option>
+            {bands.map((b) => <option value={b.key}>{b.label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-loc">Локація <span class="opt">(необов'язково)</span></label>
+          <select id="f-loc" name="loc" data-form-loc>
+            <option value="">Будь-яка</option>
+            {locations.map((l) => <option value={l.name}>{l.name}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-obj">Будинок з реєстру <span class="opt">(необов'язково)</span></label>
+        <input id="f-obj" name="object" type="text" placeholder="Наприклад, № 249" data-form-obj />
+      </div>
+      <button type="button" class="btn form__send" aria-disabled="true" aria-describedby="form-note">Записатися на перегляд</button>
+      <p class="form__note" id="form-note">Онлайн-заявку підключимо після погодження сайту. Зараз запис — за телефоном або в месенджері:</p>
+      <p class="form__alt">
+        <a class="btn btn--brick" href={VIBER}><Icon name="viber" size={20} />Viber</a>
+        <a class="btn btn--line" href={TELEGRAM}><Icon name="telegram" size={20} />Telegram</a>
+        <a class="btn btn--line" href={TEL}><Icon name="phone" size={20} />Тел.</a>
+      </p>
+    </form>
+  </div>
+</Section>
+
+<style>
+  :global(.view) { background: var(--c-surface); border-top: 1px solid var(--c-line); }
+  .view__grid { display: grid; gap: var(--s-5); }
+  .steps { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--c-ink); }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: 1px solid var(--c-line); font-size: var(--t-md); line-height: 1.4; }
+  .steps__n { font: 600 var(--t-s)/1.6 var(--font-display); color: var(--c-brick); }
+  .view__direct { margin-top: var(--s-4); display: grid; gap: .5rem; }
+  .view__lbl { font: 400 var(--t-xs)/1.3 var(--font-body); color: var(--c-muted); }
+  .view__tel { font: 600 var(--t-l)/1.2 var(--font-display); text-decoration: none; letter-spacing: -.01em; min-height: var(--tap); display: inline-flex; align-items: center; gap: .4rem; }
+  .view__tl { color: var(--c-muted); font-weight: 400; }
+  .view__tel:hover { color: var(--c-brick); }
+  .view__msg { display: flex; gap: var(--s-3); }
+  .view__msg a { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); font-weight: 600; text-underline-offset: 3px; }
+  .view__msg a:hover { color: var(--c-brick); }
+
+  .form { display: grid; gap: var(--s-3); padding: var(--s-3); background: var(--c-bg); border-radius: var(--radius); }
+  .form__t { font: 600 var(--t-l)/1.2 var(--font-display); }
+  .form__row { display: grid; gap: var(--s-3); }
+  .field { display: grid; gap: .5rem; }
+  .field label, .seg-f legend { font: 500 var(--t-s)/1.2 var(--font-body); }
+  .opt { color: var(--c-muted); font-weight: 400; }
+  .field input, .field select { height: var(--field-h); padding: 0 1rem; border: 1px solid var(--c-muted); border-radius: var(--radius); background: var(--c-surface); font: 400 var(--t-s)/1 var(--font-body); width: 100%; transition: border-color var(--dur-fast) var(--ease-out); }
+  .field input::placeholder { color: var(--c-muted); }
+  .field input:hover, .field select:hover { border-color: var(--c-ink); }
+  .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--c-brick); outline-offset: 1px; border-color: var(--c-ink); }
+  .seg-f { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .seg-f__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--c-muted); border-radius: var(--radius); overflow: hidden; background: var(--c-surface); }
+  .seg-f label { position: relative; }
+  .seg-f input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg-f span { display: grid; place-items: center; min-height: var(--tap); padding: 0 .5rem; font: 500 var(--t-s)/1 var(--font-body); border-left: 1px solid var(--c-muted); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .seg-f label:first-child span { border-left: 0; }
+  .seg-f input:checked + span { background: var(--c-ink); color: var(--c-bg); }
+  .seg-f input:focus-visible + span { outline: 2px solid var(--c-brick); outline-offset: -4px; }
+  .form__send { width: 100%; }
+  .form__note { color: var(--c-muted); font-size: var(--t-s); }
+  .form__alt { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .form__alt .btn { flex: 1 1 auto; }
+  @media (min-width: 640px) {
+    .form { padding: var(--s-5); }
+    .form__row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .view__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+    .view__intro { grid-column: 1 / span 5; }
+    .form { grid-column: 6 / span 7; }
+  }
+</style>

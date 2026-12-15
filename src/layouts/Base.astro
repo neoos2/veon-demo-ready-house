@@ -1,0 +1,68 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import geoCyr from "../fonts/geologica-cyrillic-wght-normal.woff2?url";
+import geoLat from "../fonts/geologica-latin-wght-normal.woff2?url";
+import golCyr400 from "../fonts/golos-text-cyrillic-400-normal.woff2?url";
+import golCyr500 from "../fonts/golos-text-cyrillic-500-normal.woff2?url";
+import golCyr600 from "../fonts/golos-text-cyrillic-600-normal.woff2?url";
+import golLat400 from "../fonts/golos-text-latin-400-normal.woff2?url";
+import golLat500 from "../fonts/golos-text-latin-500-normal.woff2?url";
+import golLat600 from "../fonts/golos-text-latin-600-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+// Self-hosted fonts (Google Fonts files via Fontsource, OFL), full Cyrillic subset + Latin.
+const CYR = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116";
+const LAT = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const faces = [
+  ["Geologica", geoCyr, "300 800", CYR],
+  ["Geologica", geoLat, "300 800", LAT],
+  ["Golos Text", golCyr400, "400", CYR],
+  ["Golos Text", golLat400, "400", LAT],
+  ["Golos Text", golCyr500, "500", CYR],
+  ["Golos Text", golLat500, "500", LAT],
+  ["Golos Text", golCyr600, "600", CYR],
+  ["Golos Text", golLat600, "600", LAT],
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#EDF0EA" />
+    <link rel="icon" type="image/png" href={`${B}img/favicon.png`} />
+    <link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={golCyr400} as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ faces }}>
+      if ("FontFace" in window) {
+        for (const [name, url, weight, range] of faces) {
+          const f = new FontFace(name, "url(" + url + ") format('woff2')", { weight, unicodeRange: range, display: "swap", style: "normal" });
+          document.fonts.add(f);
+        }
+      }
+    </script>
+    <slot name="head" />
+    <style is:global>
+      html { overflow-x: clip; }
+      body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

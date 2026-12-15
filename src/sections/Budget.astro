@@ -1,0 +1,99 @@
+---
+import Section from "../components/Section.astro";
+import Num from "../components/Num.astro";
+import Icon from "../components/Icon.astro";
+import { bands, scaleDots, SCALE_TOP, priceMin, priceMax, priceMedian, total, digits, short, plural, HOUSES } from "../lib/catalog";
+
+const desk = scaleDots(50000);
+const mob = scaleDots(100000);
+const mobById = new Map(mob.map((d) => [d.id + ":" + d.price, d]));
+const rowsD = Math.max(...desk.map((d) => d.y)) + 1;
+const rowsM = Math.max(...mob.map((d) => d.y)) + 1;
+const bandOf = (p: number) => bands.find((b) => p >= b.min && (b.max === 0 || p <= b.max))?.key ?? "c";
+const ticks = [500000, 1000000, 1500000, 2000000, 2500000];
+const medX = priceMedian / SCALE_TOP;
+const below = bands.filter((b) => b.max !== 0 && b.max < priceMedian).reduce((s, b) => s + b.count, 0);
+---
+<Section id="budget" rec="R-002,W-R003" class="section bud">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="h2">Половина будинків — до {short(priceMedian)}&nbsp;$</h2>
+      <p class="lede">Кожна точка — один будинок на продаж, усього {total}. Натисніть діапазон, щоб відкрити його будинки в реєстрі.</p>
+    </div>
+
+    <figure class="scale" style={`--rows-d:${rowsD}; --rows-m:${rowsM}; --med:${medX}`} data-reveal>
+      <div class="scale__plot" aria-hidden="true">
+        {desk.map((d) => {
+          const m = mobById.get(d.id + ":" + d.price)!;
+          return <i class={`dot dot--${bandOf(d.price)}`} style={`--x:${d.x.toFixed(4)}; --y:${d.y}; --xm:${m.x.toFixed(4)}; --ym:${m.y}`}></i>;
+        })}
+        <span class="scale__med"><span class="scale__med-l">медіана <span class="num" data-v={digits(priceMedian)}></span>&nbsp;$</span></span>
+      </div>
+      <div class="scale__axis" aria-hidden="true">
+        <span style="--t:0">0</span>
+        {ticks.map((t) => <span style={`--t:${t / SCALE_TOP}`}>{short(t)}</span>)}
+      </div>
+      <figcaption class="scale__ends">
+        <span>Найдешевший — <Num v={digits(priceMin)} say={short(priceMin)} />&nbsp;$</span>
+        <span>Найдорожчий — <Num v={digits(priceMax)} say={short(priceMax)} />&nbsp;$</span>
+        <span class="visually-hidden">Медіана — {short(priceMedian)} доларів; {below} будинків дешевші за 300 тис. доларів.</span>
+      </figcaption>
+    </figure>
+
+    <ul class="zones" data-reveal>
+      {bands.map((b) => (
+        <li>
+          <a class={`zone zone--${b.key}`} href="#catalog" data-set-band={b.key} data-min={b.min} data-max={b.max}>
+            <span class="zone__l">{b.label}</span>
+            <span class="zone__n"><span class="num" data-v={String(b.count)} aria-hidden="true"></span> <span class="zone__w">{plural(b.count, HOUSES)}</span><span class="visually-hidden">{b.count}</span></span>
+            <span class="zone__go">Показати в реєстрі <Icon name="arrow" size={18} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .h2 { overflow-wrap: break-word; min-width: 0; }
+  .scale { margin: 0; --d: 9px; --g: 2px; }
+  .scale__plot { position: relative; height: calc(var(--rows-m) * (var(--d) + var(--g)) + 2.5rem); border-bottom: 1px solid var(--c-ink); }
+  .dot { position: absolute; left: calc(var(--xm) * 100%); bottom: calc(var(--ym) * (var(--d) + var(--g)) + var(--g)); width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; background: var(--c-ink); transition: opacity var(--dur-fast) var(--ease-out), transform 500ms var(--ease-out), background-color var(--dur-fast) var(--ease-out); transition-delay: 0ms, calc(var(--xm) * 600ms), 0ms; }
+  .scale[data-reveal] > .scale__plot { transform: none; opacity: 1; }
+  :global(.js) .scale:not(:global(.is-visible)) .dot { transform: scale(0); }
+  .scale__med { position: absolute; top: 0; bottom: 0; left: calc(var(--med) * 100%); border-left: 1px dashed var(--c-brick); }
+  .scale__med-l { position: absolute; top: 0; left: .5rem; white-space: nowrap; font: 600 var(--t-xs)/1.2 var(--font-body); color: var(--c-brick); }
+  .scale__axis { position: relative; height: 1.75rem; font: 400 var(--t-xs)/1 var(--font-body); color: var(--c-muted); }
+  .scale__axis span { position: absolute; top: .5rem; left: calc(var(--t) * 100%); transform: translateX(-50%); white-space: nowrap; }
+  .scale__axis span:first-child { transform: none; }
+  .scale__axis span:nth-child(even) { display: none; }
+  .scale__ends { margin-top: var(--s-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem var(--s-3); color: var(--c-muted); font-size: var(--t-xs); }
+  .scale__ends .num { font: 600 var(--t-s)/1 var(--font-display); color: var(--c-ink); }
+
+  .zones { list-style: none; margin-top: var(--s-5); display: grid; gap: var(--s-2); }
+  .zone { display: grid; gap: .5rem; padding: var(--s-3); min-height: var(--tap); border: 1px solid var(--c-line-strong); border-radius: var(--radius); text-decoration: none; background: var(--c-surface); transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .zone:hover { border-color: var(--c-ink); }
+  .zone:active { transform: scale(.98); }
+  .zone__l { font: 500 var(--t-s)/1.2 var(--font-body); color: var(--c-muted); }
+  .zone__n { font: 600 var(--t-xl)/1 var(--font-display); letter-spacing: -.02em; }
+  .zone__w { font: 400 var(--t-md)/1 var(--font-display); }
+  .zone__go { display: inline-flex; align-items: center; gap: .4rem; font: 600 var(--t-xs)/1 var(--font-body); color: var(--c-brick); }
+  .zone__go :global(svg) { transition: transform var(--dur-fast) var(--ease-out); }
+  .zone:hover .zone__go :global(svg) { transform: translateX(4px); }
+
+  /* hovering a range highlights its dots */
+  :global(.bud):has(.zone--a:hover, .zone--a:focus-visible) .dot:not(.dot--a),
+  :global(.bud):has(.zone--b:hover, .zone--b:focus-visible) .dot:not(.dot--b),
+  :global(.bud):has(.zone--c:hover, .zone--c:focus-visible) .dot:not(.dot--c) { opacity: .18; }
+  :global(.bud):has(.zone--a:hover, .zone--a:focus-visible) .dot--a,
+  :global(.bud):has(.zone--b:hover, .zone--b:focus-visible) .dot--b,
+  :global(.bud):has(.zone--c:hover, .zone--c:focus-visible) .dot--c { background: var(--c-brick); }
+
+  @media (min-width: 768px) {
+    .scale { --d: 14px; --g: 4px; }
+    .scale__plot { height: calc(var(--rows-d) * (var(--d) + var(--g)) + 3rem); }
+    .dot { left: calc(var(--x) * 100%); bottom: calc(var(--y) * (var(--d) + var(--g)) + var(--g)); transition-delay: 0ms, calc(var(--x) * 700ms), 0ms; }
+    .scale__axis span:nth-child(even) { display: inline; }
+    .zones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  }
+</style>

@@ -1,0 +1,7 @@
+---
+// A number drawn from data-v via CSS (.num::after) so digit groups are not part of the text layer;
+// `say` is the plain spoken form for screen readers (e.g. «890 тис. $»).
+interface Props { v: string; say: string; class?: string; }
+const { v, say, class: cls } = Astro.props;
+---
+<span class:list={["num", cls]} data-v={v} aria-hidden="true"></span><span class="visually-hidden">{say}</span>

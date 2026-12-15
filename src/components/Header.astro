@@ -1,0 +1,65 @@
+---
+import Icon from "./Icon.astro";
+import { TEL, PHONE_TEXT } from "../lib/contacts";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const nav = [
+  { href: "#catalog", label: "Каталог" },
+  { href: "#locations", label: "Локації" },
+  { href: "#video", label: "Відеоогляди" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-hdr>
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="Ready House — на початок сторінки">
+      <img src={`${B}img/logo-light.webp`} width="258" height="112" alt="Ready House — готові будинки" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__tel" href={TEL}><span class="hdr__tel-l">Тел.:</span> {PHONE_TEXT}</a>
+      <a class="btn btn--brick hdr__cta" href="#viewing" data-rec="R-004,GA-R005,MA-R005,W-R005">Записатися на перегляд</a>
+      <details class="hdr__menu">
+        <summary aria-label="Меню"><Icon name="menu" size={24} /><span>Меню</span></summary>
+        <div class="hdr__drop">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href="#viewing">Записатися на перегляд</a>
+          <a href={TEL}>Тел.: {PHONE_TEXT}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--c-bg); border-bottom: 1px solid transparent; transition: border-color var(--dur-fast) var(--ease-out); }
+  :global(.is-scrolled) .hdr, .hdr.is-scrolled { border-bottom-color: var(--c-line); }
+  .hdr__in { height: var(--header-h); display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__logo { display: block; flex: none; border-radius: var(--radius); }
+  .hdr__logo img { height: 44px; width: auto; }
+  .hdr__nav { display: none; gap: var(--s-3); margin-left: var(--s-4); }
+  .hdr__nav a, .hdr__drop a { text-decoration: none; font: 500 var(--t-s)/1 var(--font-body); padding: .5rem 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-fast) var(--ease-out); }
+  .hdr__nav a:hover { background-size: 100% 1px; }
+  .hdr__act { margin-left: auto; display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__tel { display: none; text-decoration: none; font: 600 var(--t-s)/1 var(--font-body); white-space: nowrap; }
+  .hdr__tel-l { color: var(--c-muted); font-weight: 400; }
+  .hdr__tel:hover { color: var(--c-brick); }
+  .hdr__cta { display: none; }
+  .hdr__menu { position: relative; }
+  .hdr__menu summary { list-style: none; display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); padding: 0 .75rem; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; font: 500 var(--t-s)/1 var(--font-body); }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .hdr__menu[open] summary { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink); }
+  .hdr__drop { position: absolute; right: 0; top: calc(100% + 8px); min-width: 260px; display: grid; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); padding: .5rem 1rem; }
+  .hdr__drop a { padding: .875rem 0; border-bottom: 1px solid var(--c-line); background: none; }
+  .hdr__drop a:last-child { border-bottom: 0; }
+  @media (min-width: 1024px) {
+    /* over the hero photo the bar is transparent until the page scrolls */
+    :global(.js) .hdr:not(.is-scrolled) { background: transparent; }
+    .hdr { transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+    .hdr__tel { padding: .75rem 1rem; border-radius: var(--radius); background: var(--c-bg); }
+    .hdr__nav, .hdr__cta { display: inline-flex; }
+    .hdr__menu { display: none; }
+  }
+  @media (min-width: 1200px) { .hdr__tel { display: inline; } }
+</style>

@@ -1,0 +1,56 @@
+---
+import Section from "../components/Section.astro";
+import Pic from "../components/Pic.astro";
+import Icon from "../components/Icon.astro";
+import { lead, total, plural, HOUSES } from "../lib/catalog";
+const pct = Math.round(lead.share * 100);
+---
+<Section id="hodosivka" rec="R-002,W-R003" class="hod">
+  <div class="container hod__grid">
+    <div class="hod__num" data-reveal>
+      <p class="hod__big"><span class="num" data-v={`${lead.count}`} aria-hidden="true"></span><span class="hod__of" aria-hidden="true"> з <span class="num" data-v={`${total}`}></span></span><span class="visually-hidden">{lead.count} з {total} будинків</span></p>
+      <p class="hod__pct"><span class="hod__bar" style={`--p:${lead.share}`} aria-hidden="true"><i></i></span>{pct}&nbsp;% каталогу — в одній локації</p>
+    </div>
+    <div class="hod__text" data-reveal>
+      <h2 class="h2">Ходосівка — тут більше половини наших будинків</h2>
+      <p class="hod__p">Котеджне містечко Нова Ходосівка й сусідні вулиці — південно-західний напрямок від Києва. Тут простіше порівняти кілька готових будинків за один день перегляду.</p>
+      <div class="hod__act">
+        <a class="btn btn--brick-lt" href="#catalog" data-set-loc={lead.name}>{lead.count} {plural(lead.count, HOUSES)} у Ходосівці <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--on-dark" href="#viewing" data-book-loc={lead.name}>Записатися на перегляд</a>
+      </div>
+    </div>
+    <figure class="hod__media" data-reveal>
+      <div class="hod__frame">
+        <Pic name="hodos" widths={[560, 800]} ratio={3 / 4} sizes="(min-width: 1024px) 34vw, 100vw" alt="Будинок у Ходосівці, 227 м², з каталогу Ready House" />
+      </div>
+      <figcaption><span>Ходосівка, № 276</span><span>227 м²</span><span>6 соток</span></figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  :global(.hod) { background: var(--c-ink); color: var(--c-on-dark); padding-block: var(--section-y); }
+  :global(.hod) :global(:focus-visible) { outline-color: var(--c-brick-lt); }
+  .hod__grid { display: grid; gap: var(--s-5); }
+  .hod__big { font: 300 var(--t-mega)/.85 var(--font-display); letter-spacing: -.04em; }
+  .hod__of { font-weight: 300; color: var(--c-on-dark-muted); font-size: .42em; letter-spacing: -.02em; }
+  .hod__pct { margin-top: var(--s-3); display: grid; gap: var(--s-1); color: var(--c-on-dark-muted); max-width: 32ch; }
+  .hod__bar { display: block; height: 6px; background: var(--c-on-dark-line); border-radius: var(--radius-pill); overflow: hidden; }
+  .hod__bar i { display: block; height: 100%; width: 100%; background: var(--c-brick-lt); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform 900ms var(--ease-out) 200ms; }
+  :global(.js) .hod__num:not(:global(.is-visible)) .hod__bar i { transform: scaleX(0); }
+  .hod__p { margin-top: var(--s-3); color: var(--c-on-dark-muted); font-size: var(--t-md); line-height: 1.5; max-width: 44ch; }
+  .hod__act { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .hod__media { margin: 0; }
+  .hod__frame { overflow: hidden; border-radius: var(--radius); }
+  .hod__frame :global(img) { width: 100%; height: auto; }
+  .hod__media figcaption { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: var(--s-1); font-size: var(--t-xs); color: var(--c-on-dark-muted); }
+  .hod__media[data-reveal] > .hod__frame { transition: clip-path 900ms var(--ease-out); }
+  :global(.js) .hod__media[data-reveal]:not(:global(.is-visible)) > .hod__frame { transform: none; opacity: 1; clip-path: inset(0 0 100% 0); }
+  @media (max-width: 559px) { .hod__act .btn { width: 100%; } }
+  @media (min-width: 1024px) {
+    .hod__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+    .hod__num { grid-column: 1 / span 5; }
+    .hod__text { grid-column: 1 / span 6; grid-row: 2; margin-top: var(--s-5); }
+    .hod__media { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; }
+  }
+</style>

@@ -1,0 +1,76 @@
+/* Hallmark · shape: ledger (registry of houses) · genre: modern-minimal · theme: custom · job: visit · idea: "Відомість готових будинків: точний реєстр будинків під Києвом, де локація, бюджет і площа видно числами, а перегляд — одна дія" · vibe: "точно, спокійно, лісово, по-діловому, числа"
+ * paper: #EDF0EA · accent: #A8431C · display: Geologica · body: Golos Text · hero: речення-підбір з живим лічильником ліворуч, вертикальне фото головного будинку праворуч · nav: вузька світла шапка, нижня панель дій на телефоні · footer: хвоя, три колонки · imagery: client photos · signature: шкала цін, де кожен будинок — точка
+ * axes: cool-paper/geometric-grotesk/brick · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (CRM photos 800 px with watermark), kept them small in registry rows; only the main house is large */
+/* Hallmark · waive 82 · price scale in design/concept.md (signature: each house on sale is one dot) · the Ready House price scale is the page signature, every house on sale is a dot so buyers see the whole market */
+/* Client design tokens: from design/concept.md (veon-concept colors and fonts). */
+:root {
+  /* palette */
+  --c-bg: #EDF0EA;
+  --c-ink: #13241C;
+  --c-brick: #A8431C;
+  --c-brick-hover: #8E3714;
+  --c-brick-lt: #E58A5C;
+  --c-surface: #FFFFFF;
+  --c-muted: #4F5E55;
+  --c-gold: #C9A469;
+  --c-line: rgba(19, 36, 28, .14);
+  --c-line-strong: rgba(19, 36, 28, .32);
+  --c-tint: rgba(19, 36, 28, .06);
+  --c-on-dark: #EDF0EA;
+  --c-on-dark-muted: rgba(237, 240, 234, .74);
+  --c-on-dark-line: rgba(237, 240, 234, .2);
+  /* location strip tones (ink at decreasing strength) */
+  --c-seg-1: #13241C;
+  --c-seg-2: #3C5246;
+  --c-seg-3: #6B7D71;
+  --c-seg-4: #9DAA9F;
+
+  /* base aliases used by global.css */
+  --color-bg: var(--c-bg);
+  --color-text: var(--c-ink);
+  --color-accent: var(--c-brick);
+
+  /* type */
+  --font-display: Geologica, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --t-xs: .8125rem;   /* 13 */
+  --t-s: 1rem;        /* 16 */
+  --t-md: 1.25rem;    /* 20 */
+  --t-l: 1.5625rem;   /* 25 */
+  --t-xl: 2.4375rem;  /* 39 */
+  --t-2xl: 3.8125rem; /* 61 */
+  --t-h1: clamp(2.5rem, 1.2rem + 4.1vw, 4.75rem);
+  --t-h2: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  --t-mega: clamp(5rem, 2rem + 11vw, 12.5rem);
+
+  /* space: 8 px rhythm */
+  --s-1: .5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 8rem;
+  --section-y: clamp(4rem, 2.5rem + 3.4vw, 6rem);
+  --space: clamp(1.5rem, .6rem + 3.2vw, 4rem); /* page side padding 24/40/64 */
+  --container: 1320px;
+  --gap: 1.5rem;
+
+  /* shape */
+  --radius: 4px;
+  --radius-pill: 999px;
+  --header-h: 72px;
+  --tap: 48px;
+  --btn-h: 52px;
+  --field-h: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 700ms;
+  --dur-fast: 200ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}
